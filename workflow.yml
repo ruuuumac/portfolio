@@ -1,0 +1,16 @@
+jobs:
+  build-windows:
+  runs-on: windows-latest
+
+  defaults:
+  run:
+    shell: pwsh
+
+  steps:
+      -uses: actions/checkout@v4
+
+      -name: 文字コードをUTF-8に設定してからファイル一覧表示
+      run:
+        $OutputEncoding = [System.Text.Encoding]::UTF8
+        ls path/to/your/files
+
